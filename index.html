@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FUNNY ATTACK</title>
+
+<style>
+
+body{
+    margin:0;
+    overflow:hidden;
+    background:black;
+    font-family:monospace;
+    color:#00ff66;
+}
+
+/* LEWY TERMINAL */
+
+#terminal{
+    position:absolute;
+    left:15px;
+    top:15px;
+
+    width:40%;
+    height:100%;
+
+    overflow:hidden;
+
+    font-size:17px;
+    line-height:22px;
+
+    white-space:pre-line;
+
+    text-shadow:
+    0 0 5px #00ff66,
+    0 0 15px #00ff66;
+}
+
+/* ŚRODKOWY KOD */
+
+#sidecode{
+    position:absolute;
+    left:42%;
+    top:0;
+
+    width:20%;
+    height:100%;
+
+    overflow:hidden;
+
+    font-size:14px;
+    line-height:16px;
+
+    color:#00ff66;
+
+    white-space:pre-line;
+
+    text-shadow:
+    0 0 5px #00ff66;
+}
+
+/* POSTAĆ */
+
+#funny{
+    position:absolute;
+
+    right:6%;
+    bottom:10%;
+
+    font-size:8px;
+    line-height:8px;
+
+    white-space:pre;
+
+    color:#00ff66;
+
+    text-shadow:
+    0 0 10px #00ff66,
+    0 0 20px #00ff66;
+
+    transform:scale(2.2);
+}
+
+/* NAPIS */
+
+.warning{
+    position:absolute;
+
+    top:20px;
+    right:25px;
+
+    color:#ff0055;
+
+    font-size:45px;
+    font-weight:bold;
+
+    text-shadow:
+    0 0 20px #ff0055,
+    0 0 40px #ff0055;
+
+    animation:blink 1s infinite;
+}
+
+@keyframes blink{
+
+    0%{opacity:1;}
+    50%{opacity:0.4;}
+    100%{opacity:1;}
+}
+
+/* GLITCH */
+
+body{
+    animation:shake 0.15s infinite;
+}
+
+@keyframes shake{
+
+    0%{transform:translate(0px);}
+    25%{transform:translate(1px,-1px);}
+    50%{transform:translate(-1px,1px);}
+    75%{transform:translate(1px,1px);}
+    100%{transform:translate(0px);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="warning">
+FUNNY ATTACK
+</div>
+
+<div id="terminal"></div>
+
+<div id="sidecode"></div>
+
+<div id="funny"></div>
+
+<script>
+
+/* ===================================
+   TERMINAL
+=================================== */
+
+const terminal =
+document.getElementById("terminal");
+
+const logs = [
+
+"ACCESSING DATABASE...",
+"READING CACHE...",
+"EXTRACTING FILES...",
+"OPENING TOKENS...",
+"SCANNING DEVICE...",
+"ANALYZING MEMORY...",
+"SYNCING DATA...",
+"EXPORTING STORAGE...",
+"CONNECTING SERVER...",
+"DOWNLOADING BACKUP...",
+"OPENING SESSION...",
+"READING LOCAL FILES..."
+];
+
+function randomNumber(){
+
+return Math.floor(
+Math.random()*999999999);
+}
+
+function addLine(){
+
+const text =
+`[${randomNumber()}]
+${logs[Math.floor(Math.random()*logs.length)]}
+
+`;
+
+terminal.innerHTML += text;
+
+if(terminal.innerHTML.length > 30000){
+
+terminal.innerHTML = "";
+}
+
+terminal.scrollTop =
+terminal.scrollHeight;
+}
+
+setInterval(addLine,55);
+
+/* ===================================
+   ŚRODKOWY KOD
+=================================== */
+
+const sidecode =
+document.getElementById("sidecode");
+
+const codeLines = [
+
+"011010101010",
+"fjd73hshs6sh",
+"root=true",
+"access_granted",
+"bypass.firewall",
+"token.export",
+"memory_scan",
+"cache.open",
+"packet_transfer",
+"device.sync",
+"zx7shs8s6sv",
+"kernel.open",
+"remote_access",
+"admin_mode",
+"upload.live",
+"decrypting..."
+];
+
+function addCode(){
+
+const line =
+codeLines[
+Math.floor(
+Math.random()*codeLines.length
+)];
+
+sidecode.innerHTML +=
+line + "\n";
+
+if(sidecode.innerHTML.length > 15000){
+
+sidecode.innerHTML = "";
+}
+
+sidecode.scrollTop =
+sidecode.scrollHeight;
+}
+
+setInterval(addCode,30);
+
+/* ===================================
+   ??????????
+=================================== */
+
+const frames = [
+
+String.raw`
+      /\_/\\
+     ( o.o )
+      > ^ <
+    __/| |\\__
+      /   \\
+     O     O
+`,
+
+String.raw`
+      /\_/\\
+     ( ^.^ )
+  🖕/ > < \\🖕
+      | |
+    __/ \\__
+      O O
+`,
+
+String.raw`
+      /\_/\\
+     ( >w< )
+      \\| |/
+       | |
+     __/ \\__
+      O   O
+`,
+
+String.raw`
+      /\_/\\
+     ( o_o )
+    /| |_| |\\
+       / \\
+      O   O
+`
+];
+
+let frame = 0;
+
+function animate(){
+
+document.getElementById("funny")
+.textContent = frames[frame];
+
+frame++;
+
+if(frame >= frames.length){
+
+frame = 0;
+}
+}
+
+setInterval(animate,180);
+
+animate();
+
+</script>
+
+</body>
+</html>
